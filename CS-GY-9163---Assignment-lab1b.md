@@ -1,15 +1,13 @@
 # Problem Statement
-
+From classes:
 > Pick two scanners appropriate for the language you used in Lab 1b: https://github.com/mre/awesome-static-analysis
 
 > Run them, and compare the results. Your deliverable should be a short write up of the results they produced and whether your code has those issues (true positives) and which issues you think are false positives, and why.
 
 # Scanners
-
 We decided to run with three scanners to hit a few different areas, namely: Linting, Security and Complexity. The three we chose were `pylint`, `bandit`, and `radon`, respectively.
 
 ## pylint
-
 ### Output
 ```
 $ pylint croptool/
@@ -44,13 +42,9 @@ C:  1, 0: Missing module docstring (missing-docstring)
 -----------------------------------
 Your code has been rated at 6.93/10
 ```
-
 ### Discussion
-
 We agree with these results, as the majority of the problems are style-based (docstrings, import orders, variable naming). This would be something we would include in our CI process and could have corrected these mistakes earlier.
-
 ## bandit
-
 ### Output
 ```
 $ bandit -r croptool/
@@ -98,13 +92,9 @@ Run metrics:
 		High: 0.0
 Files skipped (0):
 ```
-
 ### Discussion
-
 This was the tool we were most impressed with as it's not something we had an eye for from the get-go. We agree with the issue (`B108`) in that we shouldn't be using a hardcoded temporary file path, this could lead to incorrect loading if somewhere to mount over it or otherwise cause problems in the code because that path may not be what you expect. A reasonable alternative would be to use standard library modules for accessing this information (for Python, `lib/os`).
-
 ## radon
-
 ### Output
 ```
 $ radon cc croptool/
@@ -127,7 +117,5 @@ croptool/cli/crop.py
     F 5:0 cli - A
     F 11:0 square - A
 ```
-
 ### Discussion
-
 `radon` doesn't think this code is terribly complex and we agree. It is nice however that we could use this tool to enforce minimum grading in our CI and catch merges that would increase complexity (and thereby potentially decrease performance) for further review.
