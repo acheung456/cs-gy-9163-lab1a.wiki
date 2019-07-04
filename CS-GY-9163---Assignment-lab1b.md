@@ -1,8 +1,8 @@
 # Problem Statement
 
-Pick two scanners appropriate for the language you used in Lab 1b: https://github.com/mre/awesome-static-analysis
+> Pick two scanners appropriate for the language you used in Lab 1b: https://github.com/mre/awesome-static-analysis
 
-Run them, and compare the results. Your deliverable should be a short write up of the results they produced and whether your code has those issues (true positives) and which issues you think are false positives, and why.
+> Run them, and compare the results. Your deliverable should be a short write up of the results they produced and whether your code has those issues (true positives) and which issues you think are false positives, and why.
 
 # Scanners
 
@@ -11,7 +11,8 @@ We decided to run with three scanners to hit a few different areas, namely: Lint
 ## pylint
 
 ### Output
-`$ pylint croptool/
+```
+$ pylint croptool/
 No config file found, using default configuration
 ************* Module croptool.crop
 C:  1, 0: Missing module docstring (missing-docstring)
@@ -41,7 +42,8 @@ C:  6, 0: third party import "from PIL import Image" should be placed before "fr
 C:  1, 0: Missing module docstring (missing-docstring)
 
 -----------------------------------
-Your code has been rated at 6.93/10`
+Your code has been rated at 6.93/10
+```
 
 ### Discussion
 
@@ -50,7 +52,8 @@ We agree with these results, as the majority of the problems are style-based (do
 ## bandit
 
 ### Output
-`$ bandit -r croptool/
+```
+$ bandit -r croptool/
 [main]	INFO	profile include tests: None
 [main]	INFO	profile exclude tests: None
 [main]	INFO	cli include tests: None
@@ -93,7 +96,38 @@ Run metrics:
 		Low: 0.0
 		Medium: 2.0
 		High: 0.0
-Files skipped (0):`
+Files skipped (0):
+```
 
 ### Discussion
 
+This was the tool we were most impressed with as it's not something we had an eye for from the get-go. We agree with the issue (`B108`) in that we shouldn't be using a hardcoded temporary file path, this could lead to incorrect loading if somewhere to mount over it or otherwise cause problems in the code because that path may not be what you expect. A reasonable alternative would be to use standard library modules for accessing this information (for Python, `lib/os`).
+
+## radon
+
+### Output
+```
+$ radon cc croptool/
+croptool/crop.py
+    F 7:0 square - A
+    M 37:4 ImageBox.center_crop - A
+    M 49:4 ImageBox.transpose - A
+    C 32:0 ImageBox - A
+    C 23:0 Directions - A
+    M 27:4 Directions.has_direction - A
+    M 33:4 ImageBox.__init__ - A
+croptool/test/test_crop.py
+    M 21:4 TestCrop.test_cant_save_new_image - A
+    C 9:0 TestCrop - A
+    M 10:4 TestCrop.test_crop_with_explicit_destination - A
+    M 30:4 TestCrop.test_crop_with_transposed_image - A
+    M 41:4 TestCrop.test_valid_direction - A
+    M 46:4 TestCrop.test_invalid_direction - A
+croptool/cli/crop.py
+    F 5:0 cli - A
+    F 11:0 square - A
+```
+
+### Discussion
+
+`radon` doesn't think this code is terribly complex and we agree. It is nice however that we could use this tool to enforce minimum grading in our CI and catch merges that would increase complexity (and thereby potentially decrease performance) for further review.
