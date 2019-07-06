@@ -93,7 +93,7 @@ Run metrics:
 Files skipped (0):
 ```
 ### Discussion
-This was the tool we were most impressed with as it's not something we had an eye for from the get-go. We agree with the issue (`B108`) in that we shouldn't be using a hardcoded temporary file path, this could lead to incorrect loading if somewhere to mount over it or otherwise cause problems in the code because that path may not be what you expect. A reasonable alternative would be to use standard library modules for accessing this information (for Python, `lib/os`).
+This was the tool we were most impressed with as it's not something we had an eye for from the get-go. We agree with the issue (`B108`) in that we shouldn't be using a hardcoded temporary file path, since it could lead to incorrect loading if somewhere to mount over it or otherwise cause problems in the code because that path may not be what you expect. A reasonable alternative would be to use standard library modules for accessing this information (for example, in Python, `Lib/tempfile.py` for the `tempfile.TemporaryDirectory` function).
 ## radon
 ### Output
 ```
