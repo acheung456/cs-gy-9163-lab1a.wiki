@@ -43,7 +43,7 @@ C:  1, 0: Missing module docstring (missing-docstring)
 Your code has been rated at 6.93/10
 ```
 ### Discussion
-We agree with these results, as the majority of the problems are style-based (docstrings, import orders, variable naming). This would be something we would include in our CI process and could have corrected these mistakes earlier.
+We agree with these results, as the majority of the problems are style-based (docstrings, import orders, variable naming). This would be something we would include in our CI process and could have corrected these mistakes earlier to follow best practices (or the relevant PEPs for a Python project). Another alternative is to use a Python auto-styler/formatter such as `black` as part of a Git commit hook to avoid some of the purely stylistic reports (such as wrong-import-order).
 ## bandit
 ### Output
 ```
