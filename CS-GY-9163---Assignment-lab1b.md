@@ -44,6 +44,10 @@ Your code has been rated at 6.93/10
 ```
 ### Discussion
 We agree with these results, as the majority of the problems are style-based (docstrings, import orders, variable naming). This would be something we would include in our CI process and could have corrected these mistakes earlier to follow best practices (or the relevant PEPs for a Python project). Another alternative is to use a Python auto-styler/formatter such as `black` as part of a Git commit hook to avoid some of the purely stylistic reports (such as wrong-import-order).
+Looking further into:
+> C: 10, 4: Method name "test_crop_with_explicit_destination" doesn't conform to snake_case naming style (invalid-name)
+
+This seemed odd that it didn't "conform to snake_case" but in actuality it is just `pylint` expecting method names to be 30 `char` or less.
 ## bandit
 ### Output
 ```
